@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Globot Sale — 批发报价中心</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:      #1a1a2e;
+      --accent:     #e94560;
+      --accent2:    #f5a623;
+      --surface:    #16213e;
+      --card:       #0f3460;
+      --text:       #eaeaea;
+      --muted:      #a0aec0;
+      --border:     rgba(255,255,255,0.08);
+      --radius:     16px;
+      --shadow:     0 8px 32px rgba(0,0,0,0.4);
+    }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--brand);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background grid decoration ── */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(233,69,96,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233,69,96,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Hero / Header ── */
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 72px 24px 48px;
+    }
+
+    .logo-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(233,69,96,0.12);
+      border: 1px solid rgba(233,69,96,0.3);
+      padding: 6px 16px;
+      border-radius: 99px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* ── Section titles ── */
+    .section-title {
+      text-align: center;
+      margin: 64px 0 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* ── Category Cards ── */
+    .categories {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      cursor: default;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: rgba(233,69,96,0.35);
+    }
+
+    .cat-icon {
+      font-size: 2.8rem;
+      margin-bottom: 16px;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(245,166,35,0.5));
+    }
+
+    .cat-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cat-card .en-name {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .cat-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .price-tag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      background: rgba(233,69,96,0.1);
+      border: 1px solid rgba(233,69,96,0.25);
+      border-radius: 8px;
+      padding: 6px 14px;
+      margin-bottom: 6px;
+    }
+
+    .price-tag .label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .price-tag .value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Stats strip ── */
+    .stats {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 60px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-box .desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── CTA section ── */
+    .cta-section {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 80px 24px 96px;
+    }
+
+    .cta-section h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .cta-section p {
+      color: var(--muted);
+      margin-bottom: 36px;
+      font-size: 0.95rem;
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent) 0%, #c0392b 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 16px 40px;
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(233,69,96,0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-contact:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(233,69,96,0.6);
+    }
+
+    .btn-contact svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      header { padding: 48px 16px 32px; }
+      .categories, .stats { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="logo-badge">Wholesale · 批发报价中心</div>
+    <h1>Welcome to<br /><span>Globot Sale</span></h1>
+    <p class="subtitle">专注日本动漫周边批发，覆盖高达模型、精品手办与创意周边，为全球买家提供稳定货源与极具竞争力的出厂价格。</p>
+  </header>
+
+  <!-- ── Category Cards ── -->
+  <div class="section-title">
+    <h2>产品分类</h2>
+    <p>我们承接以下品类的批发询价，欢迎来图定制报价</p>
+  </div>
+
+  <div class="categories">
+
+    <!-- 高达模型 -->
+    <div class="cat-card">
+      <span class="cat-icon">🤖</span>
+      <div class="en-name">Gundam Model Kits</div>
+      <h3>高达模型</h3>
+      <p>涵盖 HG / RG / MG / PG 全系列，包含万代正版及高品质第三方拼装模型，现货直发，支持混批。</p>
+      <div class="price-tag">
+        <span class="label">批发起订</span>
+        <span class="value">¥ 询价</span>
+      </div>
+      <div class="tag-list">
+        <span class="tag">HG</span>
+        <span class="tag">RG</span>
+        <span class="tag">MG</span>
+        <span class="tag">PG</span>
+        <span class="tag">混批可</span>
+      </div>
+    </div>
+
+    <!-- 手办 -->
+    <div class="cat-card">
+      <span class="cat-icon">✨</span>
+      <div class="en-name">Figures & Statues</div>
+      <h3>手办</h3>
+      <p>精选正版及高品质复刻手办，鬼灭之刃、海贼王、咒术回战等热门 IP，颜值高、卖点足，适合实体店铺上架。</p>
+      <div class="price-tag">
+        <span class="label">批发起订</span>
+        <span class="value">¥ 询价</span>
+      </div>
+      <div class="tag-list">
+        <span class="tag">鬼灭之刃</span>
+        <span class="tag">海贼王</span>
+        <span class="tag">咒术回战</span>
+        <span class="tag">进击的巨人</span>
+      </div>
+    </div>
+
+    <!-- 周边 -->
+    <div class="cat-card">
+      <span class="cat-icon">🎁</span>
+      <div class="en-name">Anime Merchandise</div>
+      <h3>周边</h3>
+      <p>胸章、抱枕、亚克力立牌、徽章、钥匙扣等泛二次元周边，多 IP 混批，起订量灵活，快速出货。</p>
+      <div class="price-tag">
+        <span class="label">批发起订</span>
+        <span class="value">¥ 询价</span>
+      </div>
+      <div class="tag-list">
+        <span class="tag">胸章</span>
+        <span class="tag">抱枕</span>
+        <span class="tag">亚克力立牌</span>
+        <span class="tag">钥匙扣</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Stats ── -->
+  <div class="stats">
+    <div class="stat-box">
+      <div class="num">500+</div>
+      <div class="desc">在售 SKU</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">3 天</div>
+      <div class="desc">平均出货周期</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">全球</div>
+      <div class="desc">稳定发货</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">1:1</div>
+      <div class="desc">专属客服对接</div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section">
+    <h2>准备好开始了吗？</h2>
+    <p>发送询价邮件，我们会在 24 小时内给您报价</p>
+    <a class="btn-contact" href="mailto:cynthia@showz.store?subject=批发询价 — Globot Sale&body=您好，我想了解批发报价，产品分类：%0D%0A数量：%0D%0A联系方式：">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      联系我们 · 获取报价
+    </a>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    &copy; 2026 Globot Sale · All rights reserved · cynthia@showz.store
+  </footer>
+
+</body>
+</html>
