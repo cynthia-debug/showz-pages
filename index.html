@@ -5,31 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Globot Sale — 批发报价中心</title>
   <style>
-    /* ── Reset & Base ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --brand:      #1a1a2e;
-      --accent:     #e94560;
-      --accent2:    #f5a623;
-      --surface:    #16213e;
-      --card:       #0f3460;
-      --text:       #eaeaea;
-      --muted:      #a0aec0;
-      --border:     rgba(255,255,255,0.08);
-      --radius:     16px;
-      --shadow:     0 8px 32px rgba(0,0,0,0.4);
+      --brand:   #1a1a2e;
+      --accent:  #e94560;
+      --accent2: #f5a623;
+      --surface: #16213e;
+      --card:    #0f3460;
+      --text:    #eaeaea;
+      --muted:   #a0aec0;
+      --border:  rgba(255,255,255,0.08);
+      --radius:  16px;
+      --shadow:  0 8px 32px rgba(0,0,0,0.4);
     }
 
     body {
-      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
       background: var(--brand);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* ── Background grid decoration ── */
     body::before {
       content: "";
       position: fixed;
@@ -42,274 +40,265 @@
       z-index: 0;
     }
 
-    /* ── Hero / Header ── */
+    /* ── Header ── */
     header {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       text-align: center;
       padding: 72px 24px 48px;
     }
-
     .logo-badge {
       display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
       color: var(--accent);
       background: rgba(233,69,96,0.12);
       border: 1px solid rgba(233,69,96,0.3);
-      padding: 6px 16px;
-      border-radius: 99px;
-      margin-bottom: 20px;
+      padding: 6px 16px; border-radius: 99px; margin-bottom: 20px;
     }
-
     h1 {
       font-size: clamp(2.2rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -1px;
-      margin-bottom: 16px;
+      font-weight: 800; line-height: 1.15; letter-spacing: -1px; margin-bottom: 16px;
     }
-
     h1 span {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
-
     .subtitle {
-      font-size: 1.05rem;
-      color: var(--muted);
-      max-width: 480px;
-      margin: 0 auto 40px;
-      line-height: 1.7;
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 480px; margin: 0 auto 40px; line-height: 1.7;
     }
 
-    /* ── Section titles ── */
-    .section-title {
-      text-align: center;
-      margin: 64px 0 36px;
+    /* ── Search Box ── */
+    .search-wrap {
+      position: relative; z-index: 1;
+      max-width: 640px; margin: 0 auto 12px; padding: 0 24px;
+    }
+    .search-inner {
       position: relative;
-      z-index: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .search-inner:focus-within {
+      border-color: rgba(233,69,96,0.6);
+      box-shadow: 0 0 0 4px rgba(233,69,96,0.1);
+    }
+    .search-icon {
+      position: absolute; left: 20px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+      display: flex; align-items: center;
+    }
+    .search-icon svg { width: 18px; height: 18px; }
+    #searchInput {
+      width: 100%; padding: 16px 52px 16px 52px;
+      background: transparent; border: none; outline: none;
+      color: var(--text); font-size: 1rem;
+      font-family: inherit;
+    }
+    #searchInput::placeholder { color: var(--muted); }
+    #clearBtn {
+      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.1); border: none; border-radius: 50%;
+      width: 24px; height: 24px; cursor: pointer;
+      color: var(--muted); font-size: 14px; line-height: 24px; text-align: center;
+      display: none; align-items: center; justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+    #clearBtn:hover { background: rgba(233,69,96,0.3); color: #fff; }
+    #clearBtn.visible { display: flex; }
+    .search-hint {
+      text-align: center; font-size: 0.78rem; color: var(--muted);
+      margin-top: 8px; padding: 0 24px;
+      position: relative; z-index: 1;
     }
 
-    .section-title h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text);
+    /* ── Search Results ── */
+    #searchResults {
+      position: relative; z-index: 1;
+      max-width: 1060px; margin: 24px auto 0; padding: 0 24px;
+      display: none;
     }
-
-    .section-title p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 6px;
+    #searchResults.visible { display: block; }
+    .results-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 16px;
     }
-
-    /* ── Category Cards ── */
-    .categories {
-      position: relative;
-      z-index: 1;
+    .results-header .count {
+      font-size: 0.85rem; color: var(--muted);
+    }
+    .results-header .count em { color: var(--accent2); font-style: normal; font-weight: 700; }
+    .results-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 24px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
     }
-
-    .cat-card {
+    .result-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 32px 28px;
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
-      cursor: default;
+      padding: 20px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-
-    .cat-card:hover {
-      transform: translateY(-6px);
+    .result-card:hover {
+      transform: translateY(-4px);
       box-shadow: var(--shadow);
       border-color: rgba(233,69,96,0.35);
     }
-
-    .cat-icon {
-      font-size: 2.8rem;
-      margin-bottom: 16px;
-      display: block;
-      filter: drop-shadow(0 0 12px rgba(245,166,35,0.5));
+    .result-card .r-cat {
+      font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 8px;
     }
-
-    .cat-card h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 8px;
+    .result-card .r-name {
+      font-size: 0.95rem; font-weight: 700; margin-bottom: 4px;
+      line-height: 1.4;
     }
+    .result-card .r-sku {
+      font-size: 0.75rem; color: var(--muted);
+      font-family: "SF Mono", "Consolas", monospace;
+      margin-bottom: 12px;
+    }
+    .result-card .r-price {
+      font-size: 1rem; font-weight: 700; color: var(--accent2);
+    }
+    .result-card .r-price span { font-size: 0.75rem; color: var(--muted); font-weight: 400; margin-left: 4px; }
+    .result-card .r-tags {
+      display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px;
+    }
+    .result-card .r-tag {
+      font-size: 0.68rem; padding: 2px 8px; border-radius: 99px;
+      background: rgba(255,255,255,0.06); color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .highlight { color: var(--accent2); font-weight: 700; }
 
+    .no-result {
+      text-align: center; padding: 48px 0;
+      color: var(--muted); font-size: 0.95rem;
+    }
+    .no-result .icon { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+
+    /* ── Section titles ── */
+    .section-title {
+      text-align: center; margin: 64px 0 36px;
+      position: relative; z-index: 1;
+    }
+    .section-title h2 { font-size: 1.5rem; font-weight: 700; }
+    .section-title p { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+
+    /* ── Category Cards ── */
+    .categories {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; max-width: 1060px; margin: 0 auto; padding: 0 24px;
+    }
+    .cat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 32px 28px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .cat-card:hover {
+      transform: translateY(-6px); box-shadow: var(--shadow);
+      border-color: rgba(233,69,96,0.35);
+    }
+    .cat-icon { font-size: 2.8rem; margin-bottom: 16px; display: block; filter: drop-shadow(0 0 12px rgba(245,166,35,0.5)); }
+    .cat-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
     .cat-card .en-name {
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--accent); font-weight: 600; margin-bottom: 12px;
     }
-
-    .cat-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
+    .cat-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
     .price-tag {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-      background: rgba(233,69,96,0.1);
-      border: 1px solid rgba(233,69,96,0.25);
-      border-radius: 8px;
-      padding: 6px 14px;
-      margin-bottom: 6px;
+      display: inline-flex; align-items: baseline; gap: 4px;
+      background: rgba(233,69,96,0.1); border: 1px solid rgba(233,69,96,0.25);
+      border-radius: 8px; padding: 6px 14px; margin-bottom: 6px;
     }
-
-    .price-tag .label {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    .price-tag .value {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--accent2);
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 14px;
-    }
-
+    .price-tag .label { font-size: 0.75rem; color: var(--muted); }
+    .price-tag .value { font-size: 1rem; font-weight: 700; color: var(--accent2); }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .tag {
-      font-size: 0.72rem;
-      padding: 3px 10px;
-      border-radius: 99px;
-      background: rgba(255,255,255,0.06);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      font-size: 0.72rem; padding: 3px 10px; border-radius: 99px;
+      background: rgba(255,255,255,0.06); color: var(--muted); border: 1px solid var(--border);
     }
 
-    /* ── Stats strip ── */
+    /* ── Stats ── */
     .stats {
-      position: relative;
-      z-index: 1;
-      max-width: 1060px;
-      margin: 60px auto 0;
-      padding: 0 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 16px;
+      position: relative; z-index: 1;
+      max-width: 1060px; margin: 60px auto 0; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px;
     }
-
     .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px 20px; text-align: center;
     }
-
     .stat-box .num {
-      font-size: 2rem;
-      font-weight: 800;
+      font-size: 2rem; font-weight: 800;
       background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    .stat-box .desc { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
 
-    .stat-box .desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* ── CTA section ── */
+    /* ── CTA ── */
     .cta-section {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 80px 24px 96px;
+      position: relative; z-index: 1;
+      text-align: center; padding: 80px 24px 96px;
     }
-
-    .cta-section h2 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .cta-section p {
-      color: var(--muted);
-      margin-bottom: 36px;
-      font-size: 0.95rem;
-    }
-
+    .cta-section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 12px; }
+    .cta-section p { color: var(--muted); margin-bottom: 36px; font-size: 0.95rem; }
     .btn-contact {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
+      display: inline-flex; align-items: center; gap: 10px;
       background: linear-gradient(135deg, var(--accent) 0%, #c0392b 100%);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 700;
-      padding: 16px 40px;
-      border-radius: 99px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 4px 24px rgba(233,69,96,0.45);
+      color: #fff; font-size: 1rem; font-weight: 700;
+      padding: 16px 40px; border-radius: 99px; border: none; cursor: pointer;
+      text-decoration: none; box-shadow: 0 4px 24px rgba(233,69,96,0.45);
       transition: transform 0.2s, box-shadow 0.2s;
     }
-
-    .btn-contact:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 8px 32px rgba(233,69,96,0.6);
-    }
-
-    .btn-contact svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
+    .btn-contact:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 8px 32px rgba(233,69,96,0.6); }
+    .btn-contact svg { width: 18px; height: 18px; flex-shrink: 0; }
 
     /* ── Footer ── */
     footer {
-      position: relative;
-      z-index: 1;
+      position: relative; z-index: 1;
       border-top: 1px solid var(--border);
-      text-align: center;
-      padding: 24px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      text-align: center; padding: 24px;
+      font-size: 0.8rem; color: var(--muted);
     }
 
-    /* ── Responsive ── */
     @media (max-width: 480px) {
       header { padding: 48px 16px 32px; }
-      .categories, .stats { padding: 0 16px; }
+      .categories, .stats, #searchResults { padding: 0 16px; }
+      .search-wrap { padding: 0 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ── Header ── -->
   <header>
     <div class="logo-badge">Wholesale · 批发报价中心</div>
     <h1>Welcome to<br /><span>Globot Sale</span></h1>
     <p class="subtitle">专注日本动漫周边批发，覆盖高达模型、精品手办与创意周边，为全球买家提供稳定货源与极具竞争力的出厂价格。</p>
   </header>
+
+  <!-- ── Search ── -->
+  <div class="search-wrap">
+    <div class="search-inner">
+      <span class="search-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
+      <input id="searchInput" type="text" placeholder="搜索产品名称或 SKU，例如：RG 00、GDS-001…" autocomplete="off" />
+      <button id="clearBtn" aria-label="清除">✕</button>
+    </div>
+  </div>
+  <p class="search-hint">支持中文名称 / 英文名称 / SKU 编号实时搜索</p>
+
+  <!-- ── Search Results (hidden by default) ── -->
+  <div id="searchResults">
+    <div class="results-header">
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+  </div>
 
   <!-- ── Category Cards ── -->
   <div class="section-title">
@@ -318,82 +307,47 @@
   </div>
 
   <div class="categories">
-
-    <!-- 高达模型 -->
     <div class="cat-card">
       <span class="cat-icon">🤖</span>
       <div class="en-name">Gundam Model Kits</div>
       <h3>高达模型</h3>
       <p>涵盖 HG / RG / MG / PG 全系列，包含万代正版及高品质第三方拼装模型，现货直发，支持混批。</p>
-      <div class="price-tag">
-        <span class="label">批发起订</span>
-        <span class="value">¥ 询价</span>
-      </div>
+      <div class="price-tag"><span class="label">批发起订</span><span class="value">¥ 询价</span></div>
       <div class="tag-list">
-        <span class="tag">HG</span>
-        <span class="tag">RG</span>
-        <span class="tag">MG</span>
-        <span class="tag">PG</span>
-        <span class="tag">混批可</span>
+        <span class="tag">HG</span><span class="tag">RG</span><span class="tag">MG</span>
+        <span class="tag">PG</span><span class="tag">混批可</span>
       </div>
     </div>
-
-    <!-- 手办 -->
     <div class="cat-card">
       <span class="cat-icon">✨</span>
       <div class="en-name">Figures & Statues</div>
       <h3>手办</h3>
       <p>精选正版及高品质复刻手办，鬼灭之刃、海贼王、咒术回战等热门 IP，颜值高、卖点足，适合实体店铺上架。</p>
-      <div class="price-tag">
-        <span class="label">批发起订</span>
-        <span class="value">¥ 询价</span>
-      </div>
+      <div class="price-tag"><span class="label">批发起订</span><span class="value">¥ 询价</span></div>
       <div class="tag-list">
-        <span class="tag">鬼灭之刃</span>
-        <span class="tag">海贼王</span>
-        <span class="tag">咒术回战</span>
-        <span class="tag">进击的巨人</span>
+        <span class="tag">鬼灭之刃</span><span class="tag">海贼王</span>
+        <span class="tag">咒术回战</span><span class="tag">进击的巨人</span>
       </div>
     </div>
-
-    <!-- 周边 -->
     <div class="cat-card">
       <span class="cat-icon">🎁</span>
       <div class="en-name">Anime Merchandise</div>
       <h3>周边</h3>
       <p>胸章、抱枕、亚克力立牌、徽章、钥匙扣等泛二次元周边，多 IP 混批，起订量灵活，快速出货。</p>
-      <div class="price-tag">
-        <span class="label">批发起订</span>
-        <span class="value">¥ 询价</span>
-      </div>
+      <div class="price-tag"><span class="label">批发起订</span><span class="value">¥ 询价</span></div>
       <div class="tag-list">
-        <span class="tag">胸章</span>
-        <span class="tag">抱枕</span>
-        <span class="tag">亚克力立牌</span>
-        <span class="tag">钥匙扣</span>
+        <span class="tag">胸章</span><span class="tag">抱枕</span>
+        <span class="tag">亚克力立牌</span><span class="tag">钥匙扣</span>
       </div>
     </div>
-
   </div>
 
   <!-- ── Stats ── -->
   <div class="stats">
-    <div class="stat-box">
-      <div class="num">500+</div>
-      <div class="desc">在售 SKU</div>
-    </div>
-    <div class="stat-box">
-      <div class="num">3 天</div>
-      <div class="desc">平均出货周期</div>
-    </div>
-    <div class="stat-box">
-      <div class="num">全球</div>
-      <div class="desc">稳定发货</div>
-    </div>
-    <div class="stat-box">
-      <div class="num">1:1</div>
-      <div class="desc">专属客服对接</div>
-    </div>
+    <div class="stat-box"><div class="num">500+</div><div class="desc">在售 SKU</div></div>
+    <div class="stat-box"><div class="num">3 天</div><div class="desc">平均出货周期</div></div>
+    <div class="stat-box"><div class="num">全球</div><div class="desc">稳定发货</div></div>
+    <div class="stat-box"><div class="num">1:1</div><div class="desc">专属客服对接</div></div>
   </div>
 
   <!-- ── CTA ── -->
@@ -409,10 +363,101 @@
     </a>
   </div>
 
-  <!-- ── Footer ── -->
-  <footer>
-    &copy; 2026 Globot Sale · All rights reserved · cynthia@showz.store
-  </footer>
+  <footer>&copy; 2026 Globot Sale · All rights reserved · cynthia@showz.store</footer>
 
+  <script>
+    const PRODUCTS = [
+      // 高达模型
+      { sku:"GDS-001", name:"RG 00 高达", en:"RG 00 Gundam",        cat:"高达模型", price:"¥38", moq:"10件起", tags:["RG","00系列","万代"] },
+      { sku:"GDS-002", name:"RG 独角兽高达",en:"RG Unicorn Gundam",  cat:"高达模型", price:"¥45", moq:"10件起", tags:["RG","UC系列","发光版"] },
+      { sku:"GDS-003", name:"HG 自由高达",  en:"HG Freedom Gundam", cat:"高达模型", price:"¥22", moq:"20件起", tags:["HG","SEED","入门款"] },
+      { sku:"GDS-004", name:"MG 天帝高达",  en:"MG God Gundam",     cat:"高达模型", price:"¥88", moq:"5件起",  tags:["MG","G高达","精工版"] },
+      { sku:"GDS-005", name:"PG 元祖高达",  en:"PG RX-78-2 Gundam", cat:"高达模型", price:"¥420",moq:"2件起",  tags:["PG","元祖","大件"] },
+      { sku:"GDS-006", name:"HG 扎古II",    en:"HG Zaku II",        cat:"高达模型", price:"¥19", moq:"20件起", tags:["HG","吉翁军","热销"] },
+      { sku:"GDS-007", name:"RG 红色彗星扎古",en:"RG Char's Zaku",  cat:"高达模型", price:"¥42", moq:"10件起", tags:["RG","夏亚","吉翁军"] },
+
+      // 手办
+      { sku:"FIG-101", name:"竈門炭治郎 手办",      en:"Tanjiro Kamado Figure",    cat:"手办", price:"¥65", moq:"5件起",  tags:["鬼灭之刃","主角","18cm"] },
+      { sku:"FIG-102", name:"胡桃 Ver.2 手办",       en:"Hu Tao Figure Ver.2",      cat:"手办", price:"¥78", moq:"5件起",  tags:["原神","胡桃","热销"] },
+      { sku:"FIG-103", name:"路飞 Gear5 手办",       en:"Luffy Gear 5 Figure",      cat:"手办", price:"¥95", moq:"3件起",  tags:["海贼王","路飞","限定"] },
+      { sku:"FIG-104", name:"五条悟 手办",            en:"Gojo Satoru Figure",       cat:"手办", price:"¥72", moq:"5件起",  tags:["咒术回战","五条","热销"] },
+      { sku:"FIG-105", name:"艾伦·耶格尔 进击形态",  en:"Eren Attack Titan Figure", cat:"手办", price:"¥120",moq:"3件起",  tags:["进击的巨人","艾伦","超大型"] },
+      { sku:"FIG-106", name:"雷姆 睡衣款 手办",      en:"Rem Pajama Figure",        cat:"手办", price:"¥58", moq:"5件起",  tags:["Re:Zero","雷姆","可爱款"] },
+
+      // 周边
+      { sku:"MER-201", name:"鬼灭之刃 徽章套装 8枚", en:"KnY Badge Set x8",         cat:"周边", price:"¥12", moq:"50套起", tags:["鬼灭之刃","徽章","套装"] },
+      { sku:"MER-202", name:"海贼王 亚克力立牌 路飞", en:"OP Acrylic Stand Luffy",   cat:"周边", price:"¥9",  moq:"50件起", tags:["海贼王","亚克力","立牌"] },
+      { sku:"MER-203", name:"原神 钥匙扣 神里绫华",   en:"Genshin Keychain Ayaka",   cat:"周边", price:"¥8",  moq:"100件起",tags:["原神","钥匙扣","绫华"] },
+      { sku:"MER-204", name:"咒术回战 抱枕 五条悟",   en:"JJK Pillow Gojo",          cat:"周边", price:"¥25", moq:"20件起", tags:["咒术回战","抱枕","五条"] },
+      { sku:"MER-205", name:"EVA 初号机 胸章",         en:"EVA Unit-01 Brooch",       cat:"周边", price:"¥6",  moq:"100件起",tags:["EVA","初号机","胸章"] },
+      { sku:"MER-206", name:"火影忍者 头巾 复刻版",    en:"Naruto Headband Replica",  cat:"周边", price:"¥18", moq:"30件起", tags:["火影","头巾","热销"] },
+    ];
+
+    const input      = document.getElementById("searchInput");
+    const clearBtn   = document.getElementById("clearBtn");
+    const results    = document.getElementById("searchResults");
+    const grid       = document.getElementById("resultsGrid");
+    const countEl    = document.getElementById("resultCount");
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    }
+
+    function hilite(text, kw) {
+      if (!kw) return esc(text);
+      const re = new RegExp(`(${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+      return esc(text).replace(re, '<span class="highlight">$1</span>');
+    }
+
+    function renderCard(p, kw) {
+      const tags = p.tags.map(t => `<span class="r-tag">${esc(t)}</span>`).join("");
+      return `
+        <div class="result-card">
+          <div class="r-cat">${esc(p.cat)}</div>
+          <div class="r-name">${hilite(p.name, kw)}</div>
+          <div class="r-sku">${hilite(p.sku, kw)}</div>
+          <div class="r-price">${esc(p.price)}<span>${esc(p.moq)}</span></div>
+          <div class="r-tags">${tags}</div>
+        </div>`;
+    }
+
+    function doSearch(raw) {
+      const kw = raw.trim();
+      clearBtn.classList.toggle("visible", kw.length > 0);
+
+      if (!kw) {
+        results.classList.remove("visible");
+        return;
+      }
+
+      const kwLower = kw.toLowerCase();
+      const matched = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(kwLower) ||
+        p.en.toLowerCase().includes(kwLower)   ||
+        p.sku.toLowerCase().includes(kwLower)  ||
+        p.tags.some(t => t.toLowerCase().includes(kwLower))
+      );
+
+      results.classList.add("visible");
+
+      if (matched.length === 0) {
+        countEl.innerHTML = `搜索 "<em>${esc(kw)}</em>" — 暂无匹配产品`;
+        grid.innerHTML = `<div class="no-result" style="grid-column:1/-1">
+          <span class="icon">🔍</span>
+          暂无匹配结果，可以<a href="mailto:cynthia@showz.store?subject=询价：${encodeURIComponent(kw)}" style="color:var(--accent2)">邮件询价</a>
+        </div>`;
+      } else {
+        countEl.innerHTML = `搜索 "<em>${esc(kw)}</em>" — 找到 <em>${matched.length}</em> 件产品`;
+        grid.innerHTML = matched.map(p => renderCard(p, kw)).join("");
+      }
+    }
+
+    input.addEventListener("input", e => doSearch(e.target.value));
+    clearBtn.addEventListener("click", () => {
+      input.value = "";
+      input.focus();
+      doSearch("");
+    });
+  </script>
 </body>
 </html>
